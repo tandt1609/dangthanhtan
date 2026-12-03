@@ -244,6 +244,8 @@ function handleRouting(path, updateUrl = false) {
             openThuVienArticle('luoc-su-tu-vi', updateUrl);
         } else if (subPath === '/snoopy') {
             openThuVienArticle('snoopy', updateUrl);
+        } else if (subPath === '/lao-tu-dao-duc-kinh') {
+            openThuVienArticle('lao-tu-dao-duc-kinh', updateUrl);
 
         } else {
             openThuVienArticle('', updateUrl);
@@ -460,6 +462,13 @@ function openThuVienArticle(articleId, updateUrl = true) {
         const panel = document.getElementById('article-snoopy-panel');
         if (panel) panel.classList.add('active');
         if (updateUrl) history.pushState({ tabId: 'thu-vien', articleId: 'snoopy' }, '', '/thu-vien/snoopy');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (articleId === 'lao-tu-dao-duc-kinh') {
+        listView.classList.remove('active');
+        articleView.classList.add('active');
+        const panel = document.getElementById('article-laotu-panel');
+        if (panel) panel.classList.add('active');
+        if (updateUrl) history.pushState({ tabId: 'thu-vien', articleId: 'lao-tu-dao-duc-kinh' }, '', '/thu-vien/lao-tu-dao-duc-kinh');
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
     } else {
